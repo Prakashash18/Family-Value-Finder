@@ -2,7 +2,10 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "./context/SessionContext";
 import { LangProvider } from "./context/LangContext";
+import { FacilitatorProvider } from "./context/FacilitatorContext";
 import { LangToggle } from "./components/LangToggle";
+import { SettingsMenu } from "./components/SettingsMenu";
+import { FacilitatorOverlay } from "./components/FacilitatorOverlay";
 
 import { HomeScreen } from "./pages/HomeScreen";
 import { ScenarioScreen } from "./pages/ScenarioScreen";
@@ -22,7 +25,8 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <div className="phone-container">
-      <div className="flex justify-end mb-6">
+      <div className="flex items-center justify-between mb-6">
+        <SettingsMenu />
         <LangToggle />
       </div>
       <Switch>
@@ -39,6 +43,7 @@ function Router() {
         <Route path="/done" component={DoneScreen} />
         <Route component={NotFound} />
       </Switch>
+      <FacilitatorOverlay />
     </div>
   );
 }
@@ -47,11 +52,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <LangProvider>
-        <SessionProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-        </SessionProvider>
+        <FacilitatorProvider>
+          <SessionProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+          </SessionProvider>
+        </FacilitatorProvider>
       </LangProvider>
     </QueryClientProvider>
   );
