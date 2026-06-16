@@ -1,14 +1,17 @@
+import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { scenarios, genericChoices, CUSTOM_SCENARIO_ID } from "../data/scenarios";
 import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
+import { appendHistoryEvent } from "../lib/sessionHistory";
 
 export function RevealScreen() {
   const [, setLocation] = useLocation();
   const { state } = useSession();
   const t = useT();
   const { lang } = useLang();
+  const recordedRef = useRef(false);
 
   const isCustom = state.scenarioId === CUSTOM_SCENARIO_ID;
   const builtIn = scenarios.find((s) => s.id === state.scenarioId);
@@ -16,6 +19,22 @@ export function RevealScreen() {
 
   const parentChoice = choices.find((c) => c.id === state.parentChoiceId);
   const childChoice = choices.find((c) => c.id === state.childChoiceId);
+
+  // Record anonymised reveal event once per mount — family mode only
+  useEffect(() => {
+    if (recordedRef.current) return;
+    if (state.mode !== "family") return;
+    if (!state.scenarioId || !state.parentChoiceId || !state.childChoiceId) return;
+    recordedRef.current = true;
+    appendHistoryEvent({
+      type: "reveal",
+      scenarioId: state.scenarioId,
+      mismatched: state.parentChoiceId !== state.childChoiceId,
+      mode: "family",
+      timestamp: new Date().toISOString(),
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!parentChoice || !childChoice) {
     return (

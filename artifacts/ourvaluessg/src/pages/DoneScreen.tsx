@@ -5,6 +5,7 @@ import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
 import { saveRule, formatRuleDate } from "../lib/savedRules";
+import { appendHistoryEvent } from "../lib/sessionHistory";
 
 export function DoneScreen() {
   const [, setLocation] = useLocation();
@@ -17,12 +18,20 @@ export function DoneScreen() {
   const today = new Date().toISOString();
 
   function handleSave() {
-    if (saved || !scenario || !state.ruleText) return;
-    saveRule({
-      id: crypto.randomUUID(),
-      scenarioTitle: scenario.title,
-      ruleText: state.ruleText,
-      date: today,
+    if (saved || !state.ruleText) return;
+    if (scenario) {
+      saveRule({
+        id: crypto.randomUUID(),
+        scenarioTitle: scenario.title,
+        ruleText: state.ruleText,
+        date: today,
+      });
+    }
+    // Record anonymised signal — only that a rule was agreed, never its content
+    appendHistoryEvent({
+      type: "ruleAgreed",
+      scenarioId: state.scenarioId ?? "unknown",
+      timestamp: today,
     });
     setSaved(true);
   }

@@ -18,6 +18,7 @@ import { SoloRevealScreen } from "./pages/SoloRevealScreen";
 import { TalkScreen } from "./pages/TalkScreen";
 import { RuleScreen } from "./pages/RuleScreen";
 import { DoneScreen } from "./pages/DoneScreen";
+import { InsightsScreen } from "./pages/InsightsScreen";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ function Router() {
         <Route path="/talk" component={TalkScreen} />
         <Route path="/rule" component={RuleScreen} />
         <Route path="/done" component={DoneScreen} />
+        <Route path="/insights" component={InsightsScreen} />
         <Route component={NotFound} />
       </Switch>
       <FacilitatorOverlay />
