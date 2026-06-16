@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useSession } from "../context/SessionContext";
+import { useT } from "../context/LangContext";
 import { Wordmark } from "../components/Wordmark";
 import { Button } from "../components/Button";
 import { getSavedRules, formatRuleDate } from "../lib/savedRules";
@@ -9,6 +10,7 @@ import type { SavedRule } from "../lib/savedRules";
 export function HomeScreen() {
   const [, setLocation] = useLocation();
   const { setMode } = useSession();
+  const t = useT();
   const [rules, setRules] = useState<SavedRule[]>([]);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export function HomeScreen() {
         <div className="text-center space-y-6">
           <Wordmark />
           <p className="font-serif italic text-xl text-muted-foreground px-4">
-            "See where your family would actually disagree — before it counts."
+            {t.home.tagline}
           </p>
         </div>
 
@@ -42,7 +44,7 @@ export function HomeScreen() {
             onClick={handleStartFamily}
             data-testid="button-start-family"
           >
-            Start as a family
+            {t.home.startFamily}
           </Button>
           <Button
             variant="secondary"
@@ -51,7 +53,7 @@ export function HomeScreen() {
             data-testid="button-try-solo"
             className="!border-foreground/20 !text-foreground"
           >
-            Try it solo
+            {t.home.trySolo}
           </Button>
         </div>
       </div>
@@ -59,7 +61,7 @@ export function HomeScreen() {
       {rules.length > 0 && (
         <div className="mt-12 flex flex-col gap-4">
           <p className="font-sans text-xs uppercase tracking-widest text-foreground/40">
-            Our family rules
+            {t.home.familyRules}
           </p>
           <div className="flex flex-col gap-3">
             {rules.map((rule) => (
@@ -72,7 +74,7 @@ export function HomeScreen() {
                   {rule.scenarioTitle} · {formatRuleDate(rule.date)}
                 </span>
                 <p className="font-serif text-base text-card-foreground leading-snug">
-                  Our family will {rule.ruleText}
+                  {t.home.ourFamilyWill} {rule.ruleText}
                 </p>
               </div>
             ))}

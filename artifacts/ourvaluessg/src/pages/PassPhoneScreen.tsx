@@ -1,8 +1,10 @@
 import { useLocation } from "wouter";
+import { useT } from "../context/LangContext";
 import { Button } from "../components/Button";
 
 export function PassPhoneScreen() {
   const [, setLocation] = useLocation();
+  const t = useT();
 
   return (
     <div className="flex-1 flex flex-col">
@@ -10,11 +12,11 @@ export function PassPhoneScreen() {
         <div className="w-16 h-[1px] bg-primary/40" />
 
         <h1 className="font-serif text-4xl text-foreground leading-tight">
-          Now hand the phone to your child.
+          {t.pass.heading}
         </h1>
 
         <p className="font-sans text-base text-foreground/60 leading-relaxed max-w-[280px]">
-          Don't show your answer. They'll face the same situation fresh — that's the whole point.
+          {t.pass.subtext}
         </p>
 
         <div className="w-16 h-[1px] bg-primary/40" />
@@ -27,7 +29,7 @@ export function PassPhoneScreen() {
           onClick={() => setLocation("/play/child")}
           data-testid="button-ready"
         >
-          Ready — child has the phone
+          {t.pass.cta}
         </Button>
       </div>
     </div>

@@ -2,21 +2,27 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { scenarios } from "../data/scenarios";
 import { useSession } from "../context/SessionContext";
+import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
 
 export function ParentTurnScreen() {
   const [, setLocation] = useLocation();
   const { state, setParentChoice } = useSession();
+  const t = useT();
+  const { lang } = useLang();
   const [selected, setSelected] = useState<string | null>(null);
+
+  const isSolo = state.mode === "solo";
+  const labels = isSolo ? t.solo : t.parent;
 
   const scenario = scenarios.find((s) => s.id === state.scenarioId);
 
   if (!scenario) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4">
-        <p className="font-sans text-foreground/60">No scenario selected.</p>
+        <p className="font-sans text-foreground/60">{t.reveal.noData}</p>
         <Button variant="secondary" onClick={() => setLocation("/scenario")} data-testid="button-back">
-          Go back
+          {t.nav.back}
         </Button>
       </div>
     );
@@ -25,8 +31,12 @@ export function ParentTurnScreen() {
   function confirm() {
     if (!selected) return;
     setParentChoice(selected);
-    setLocation("/play/pass");
+    setLocation(isSolo ? "/solo-reveal" : "/play/pass");
   }
+
+  const scenarioTitle = lang === "zh" ? scenario.titleZh : scenario.title;
+  const scenarioSetup = lang === "zh" ? scenario.setupZh : scenario.setup;
+  const scenarioQuestion = lang === "zh" ? scenario.questionZh : scenario.question;
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
@@ -36,30 +46,31 @@ export function ParentTurnScreen() {
             data-testid="player-chip-parent"
             className="inline-flex items-center px-3 py-1 rounded-full border border-primary/50 text-primary font-sans text-xs font-semibold tracking-widest uppercase"
           >
-            Parent
+            {labels.chip}
           </span>
           <span className="font-sans text-xs text-foreground/40">
-            Your turn
+            {labels.yourTurn}
           </span>
         </div>
 
         <h2 className="font-serif text-2xl text-foreground leading-snug">
-          {scenario.title}
+          {scenarioTitle}
         </h2>
 
         <div className="bg-card text-card-foreground rounded-[24px] soft-shadow p-6">
           <p className="font-sans text-base leading-relaxed text-card-foreground">
-            {scenario.setup}
+            {scenarioSetup}
           </p>
         </div>
 
         <p className="font-serif text-lg text-foreground italic">
-          {scenario.question}
+          {scenarioQuestion}
         </p>
 
         <div className="flex flex-col gap-3">
           {scenario.choices.map((choice) => {
             const isSelected = selected === choice.id;
+            const choiceText = lang === "zh" ? choice.textZh : choice.text;
             return (
               <button
                 key={choice.id}
@@ -72,14 +83,14 @@ export function ParentTurnScreen() {
                     : "bg-card border-2 border-transparent text-card-foreground soft-shadow hover:border-card-foreground/20",
                 ].join(" ")}
               >
-                {choice.text}
+                {choiceText}
               </button>
             );
           })}
         </div>
 
         <p className="font-sans text-xs text-foreground/40 text-center leading-relaxed">
-          Your answer stays hidden until you both finish.
+          {labels.privacy}
         </p>
       </div>
 
@@ -91,7 +102,7 @@ export function ParentTurnScreen() {
           onClick={confirm}
           data-testid="button-lock-in"
         >
-          Lock in my answer
+          {labels.lockIn}
         </Button>
       </div>
     </div>

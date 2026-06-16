@@ -1,11 +1,14 @@
 import { useLocation } from "wouter";
 import { scenarios } from "../data/scenarios";
 import { useSession } from "../context/SessionContext";
+import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
 
 export function RevealScreen() {
   const [, setLocation] = useLocation();
   const { state } = useSession();
+  const t = useT();
+  const { lang } = useLang();
 
   const scenario = scenarios.find((s) => s.id === state.scenarioId);
   const parentChoice = scenario?.choices.find((c) => c.id === state.parentChoiceId);
@@ -14,21 +17,17 @@ export function RevealScreen() {
   if (!scenario || !parentChoice || !childChoice) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-6 text-center">
-        <p className="font-sans text-foreground/50">
-          No answers recorded yet.
-        </p>
-        <Button
-          variant="secondary"
-          onClick={() => setLocation("/scenario")}
-          data-testid="button-back"
-        >
-          Start over
+        <p className="font-sans text-foreground/50">{t.reveal.noData}</p>
+        <Button variant="secondary" onClick={() => setLocation("/scenario")} data-testid="button-back">
+          {t.reveal.startOver}
         </Button>
       </div>
     );
   }
 
   const matched = parentChoice.id === childChoice.id;
+  const parentText = lang === "zh" ? parentChoice.textZh : parentChoice.text;
+  const childText = lang === "zh" ? childChoice.textZh : childChoice.text;
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
@@ -38,34 +37,34 @@ export function RevealScreen() {
           <>
             <div>
               <p className="font-sans text-xs uppercase tracking-widest text-primary mb-3">
-                Aligned
+                {t.reveal.alignedLabel}
               </p>
               <h1 className="font-serif text-4xl text-foreground leading-tight">
-                You're aligned here.
+                {t.reveal.alignedHeading}
               </h1>
             </div>
 
             <div className="bg-card text-card-foreground rounded-[24px] soft-shadow p-6 flex flex-col gap-3">
               <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
-                You both said
+                {t.reveal.alignedBoth}
               </span>
               <p className="font-sans text-base leading-relaxed text-card-foreground">
-                {parentChoice.text}
+                {parentText}
               </p>
             </div>
 
             <p className="font-sans text-base text-foreground/60 leading-relaxed">
-              Now make it official as a family rule.
+              {t.reveal.alignedNext}
             </p>
           </>
         ) : (
           <>
             <div>
               <p className="font-sans text-xs uppercase tracking-widest text-primary mb-3">
-                Different reactions
+                {t.reveal.diffLabel}
               </p>
               <h1 className="font-serif text-4xl text-foreground leading-tight">
-                You'd react differently.
+                {t.reveal.diffHeading}
               </h1>
             </div>
 
@@ -77,10 +76,10 @@ export function RevealScreen() {
                 <div className="h-[3px] w-full bg-primary" />
                 <div className="p-6 flex flex-col gap-2">
                   <span className="font-sans text-xs uppercase tracking-widest text-primary">
-                    Parent would…
+                    {t.reveal.diffParent}
                   </span>
                   <p className="font-sans text-base leading-relaxed text-card-foreground">
-                    {parentChoice.text}
+                    {parentText}
                   </p>
                 </div>
               </div>
@@ -92,17 +91,17 @@ export function RevealScreen() {
                 <div className="h-[3px] w-full bg-foreground/20" />
                 <div className="p-6 flex flex-col gap-2">
                   <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
-                    Child would…
+                    {t.reveal.diffChild}
                   </span>
                   <p className="font-sans text-base leading-relaxed text-card-foreground">
-                    {childChoice.text}
+                    {childText}
                   </p>
                 </div>
               </div>
             </div>
 
             <p className="font-sans text-base text-foreground/60 leading-relaxed">
-              That's not a problem — it's the conversation you've never had.
+              {t.reveal.diffNext}
             </p>
           </>
         )}
@@ -115,7 +114,7 @@ export function RevealScreen() {
           onClick={() => setLocation("/talk")}
           data-testid="button-talk"
         >
-          Talk it through
+          {t.reveal.cta}
         </Button>
       </div>
     </div>

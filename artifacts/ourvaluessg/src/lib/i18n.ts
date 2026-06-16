@@ -1,0 +1,222 @@
+import type { Lang } from "../context/LangContext";
+
+interface Translations {
+  nav: { back: string; previous: string };
+  home: {
+    tagline: string;
+    startFamily: string;
+    trySolo: string;
+    familyRules: string;
+    ourFamilyWill: string;
+  };
+  scenario: { heading: string; label: string; scenarioN: (n: number) => string };
+  parent: { chip: string; yourTurn: string; privacy: string; lockIn: string };
+  solo: { chip: string; yourTurn: string; privacy: string; lockIn: string };
+  pass: { heading: string; subtext: string; cta: string };
+  child: { chip: string; yourTurn: string; privacy: string; lockIn: string };
+  reveal: {
+    alignedLabel: string; alignedHeading: string; alignedBoth: string; alignedNext: string;
+    diffLabel: string; diffHeading: string; diffParent: string; diffChild: string; diffNext: string;
+    cta: string; noData: string; startOver: string;
+  };
+  soloReveal: {
+    label: string; heading: string; yourAnswer: string; cta: string;
+    families: string;
+  };
+  talk: { label: string; subtext: string; next: string; agree: string; prompts: [string, string, string] };
+  rule: {
+    label: string; heading: string; prompt: string;
+    inputLabel: string; placeholder: string; hint: string; cta: string;
+  };
+  done: {
+    label: string; heading: string; scenarioLabel: string; ruleLabel: string;
+    rulePrefix: string; signed: string; save: string; saved: string;
+    tryAnother: string; savedMsg: string;
+  };
+}
+
+const en: Translations = {
+  nav: { back: "← Back", previous: "← Previous" },
+  home: {
+    tagline: '"See where your family would actually disagree — before it counts."',
+    startFamily: "Start as a family",
+    trySolo: "Try it solo",
+    familyRules: "Our family rules",
+    ourFamilyWill: "Our family will",
+  },
+  scenario: {
+    heading: "Pick one to explore together.",
+    label: "Choose a scenario",
+    scenarioN: (n) => `Scenario ${n}`,
+  },
+  parent: {
+    chip: "Parent",
+    yourTurn: "Your turn",
+    privacy: "Your answer stays hidden until you both finish.",
+    lockIn: "Lock in my answer",
+  },
+  solo: {
+    chip: "You",
+    yourTurn: "Your turn",
+    privacy: "Answer honestly. No one is watching.",
+    lockIn: "See how others react",
+  },
+  pass: {
+    heading: "Now hand the phone to your child.",
+    subtext: "Don't show your answer. They'll face the same situation fresh — that's the whole point.",
+    cta: "Ready — child has the phone",
+  },
+  child: {
+    chip: "Child",
+    yourTurn: "Your turn",
+    privacy: "Your answer stays hidden until you both finish.",
+    lockIn: "Lock in my answer",
+  },
+  reveal: {
+    alignedLabel: "Aligned",
+    alignedHeading: "You're aligned here.",
+    alignedBoth: "You both said",
+    alignedNext: "Now make it official as a family rule.",
+    diffLabel: "Different reactions",
+    diffHeading: "You'd react differently.",
+    diffParent: "Parent would…",
+    diffChild: "Child would…",
+    diffNext: "That's not a problem — it's the conversation you've never had.",
+    cta: "Talk it through",
+    noData: "No answers recorded yet.",
+    startOver: "Start over",
+  },
+  soloReveal: {
+    label: "How families usually react",
+    heading: "Here's how families usually split on this.",
+    yourAnswer: "Your answer",
+    cta: "Talk it through",
+    families: "of families",
+  },
+  talk: {
+    label: "Guided lenses",
+    subtext: "Read it aloud. Take turns. No wrong answers.",
+    next: "Next",
+    agree: "Agree our rule",
+    prompts: [
+      "What was each of you worried about?",
+      "What would actually happen next in real life?",
+      "What's one thing you both agree you'd do?",
+    ],
+  },
+  rule: {
+    label: "Your family rule",
+    heading: "Put it into words.",
+    prompt: "If this happens again, our family will…",
+    inputLabel: "Child types this part",
+    placeholder: "…talk to a parent before tapping anything.",
+    hint: "Keep it simple. One sentence. Something you'll both actually remember.",
+    cta: "Sign it",
+  },
+  done: {
+    label: "Done",
+    heading: "Your shared rule.",
+    scenarioLabel: "Scenario",
+    ruleLabel: "Our rule",
+    rulePrefix: "If this happens again, our family will",
+    signed: "Signed by our family",
+    save: "Save rule",
+    saved: "Saved",
+    tryAnother: "Try another scenario",
+    savedMsg: "Saved to your family rules.",
+  },
+};
+
+const zh: Translations = {
+  nav: { back: "← 返回", previous: "← 上一步" },
+  home: {
+    tagline: "「在现实发生之前，先了解家人在网络风险中的真实反应。」",
+    startFamily: "以家庭方式开始",
+    trySolo: "单独体验",
+    familyRules: "我们的家规",
+    ourFamilyWill: "我们家会",
+  },
+  scenario: {
+    heading: "选一个情景，一起探讨。",
+    label: "选择情景",
+    scenarioN: (n) => `情景 ${n}`,
+  },
+  parent: {
+    chip: "家长",
+    yourTurn: "轮到您了",
+    privacy: "您的答案将在双方完成后才会揭晓。",
+    lockIn: "确认我的答案",
+  },
+  solo: {
+    chip: "您",
+    yourTurn: "轮到您了",
+    privacy: "请诚实回答。没有对错之分。",
+    lockIn: "查看其他家庭的反应",
+  },
+  pass: {
+    heading: "现在把手机交给孩子。",
+    subtext: "不要让孩子看到您的答案。他们需要独立面对同样的情景——这正是关键所在。",
+    cta: "孩子已接过手机",
+  },
+  child: {
+    chip: "孩子",
+    yourTurn: "轮到你了",
+    privacy: "你的答案将在双方完成后才会揭晓。",
+    lockIn: "确认我的答案",
+  },
+  reveal: {
+    alignedLabel: "一致",
+    alignedHeading: "你们的想法一致。",
+    alignedBoth: "你们都选择了",
+    alignedNext: "现在把它定为家规吧。",
+    diffLabel: "反应不同",
+    diffHeading: "你们的反应不同。",
+    diffParent: "家长会……",
+    diffChild: "孩子会……",
+    diffNext: "这不是问题——这正是你们从未有过的对话。",
+    cta: "一起讨论",
+    noData: "尚未记录任何答案。",
+    startOver: "重新开始",
+  },
+  soloReveal: {
+    label: "其他家庭的反应",
+    heading: "其他家庭通常是这样反应的。",
+    yourAnswer: "您的选择",
+    cta: "一起讨论",
+    families: "的家庭",
+  },
+  talk: {
+    label: "引导视角",
+    subtext: "大声朗读。轮流回答。没有错误答案。",
+    next: "下一步",
+    agree: "确定家规",
+    prompts: [
+      "你们各自担心的是什么？",
+      "在现实生活中，接下来会发生什么？",
+      "你们都同意会做的一件事是什么？",
+    ],
+  },
+  rule: {
+    label: "我们的家规",
+    heading: "用自己的话写下来。",
+    prompt: "如果这种情况再次发生，我们家会……",
+    inputLabel: "由孩子输入这部分",
+    placeholder: "……在点击任何东西之前先告诉家长。",
+    hint: "保持简洁。一句话。双方都能记住的话。",
+    cta: "签署",
+  },
+  done: {
+    label: "完成",
+    heading: "你们的共同家规。",
+    scenarioLabel: "情景",
+    ruleLabel: "我们的家规",
+    rulePrefix: "如果这种情况再次发生，我们家会",
+    signed: "由我们家庭共同签署",
+    save: "保存家规",
+    saved: "已保存",
+    tryAnother: "尝试另一个情景",
+    savedMsg: "已保存至您的家规。",
+  },
+};
+
+export const translations: Record<Lang, Translations> = { en, zh };
