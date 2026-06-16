@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { scenarios } from "../data/scenarios";
+import { scenarioImages } from "../data/scenarioImages";
 import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
@@ -64,7 +65,12 @@ export function ScenarioScreen() {
             onClick={() => pickBuiltIn(scenario.id)}
             className="w-full text-left bg-card text-card-foreground rounded-[24px] soft-shadow overflow-hidden active:scale-[0.985] transition-transform"
           >
-            <ImagePlaceholder label={scenario.imagePlaceholder} height={120} className="rounded-none" />
+            <ImagePlaceholder
+              label={scenario.imagePlaceholder}
+              height={160}
+              src={scenarioImages[scenario.id]}
+              className="rounded-none"
+            />
             <div className="px-6 pt-4 pb-5 flex flex-col gap-1.5">
               <span className="font-sans text-[10px] uppercase tracking-widest text-muted-foreground">
                 {t.scenario.scenarioN(i + 1)}

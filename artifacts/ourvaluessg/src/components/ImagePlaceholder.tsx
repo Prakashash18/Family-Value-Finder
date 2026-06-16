@@ -2,15 +2,31 @@ interface ImagePlaceholderProps {
   label: string;
   height?: number;
   className?: string;
+  src?: string;
 }
 
-export function ImagePlaceholder({ label, height = 160, className = "" }: ImagePlaceholderProps) {
+export function ImagePlaceholder({ label, height = 160, className = "", src }: ImagePlaceholderProps) {
+  if (src) {
+    return (
+      <div
+        className={`w-full overflow-hidden flex-shrink-0 ${className}`}
+        style={{ height }}
+      >
+        <img
+          src={src}
+          alt={label}
+          className="w-full h-full object-cover"
+          draggable={false}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={`w-full overflow-hidden flex items-center justify-center relative ${className}`}
       style={{ height }}
     >
-      {/* Subtle diagonal stripe pattern */}
       <div
         className="absolute inset-0"
         style={{
@@ -24,7 +40,6 @@ export function ImagePlaceholder({ label, height = 160, className = "" }: ImageP
           backgroundColor: "hsl(40 36% 88%)",
         }}
       />
-      {/* Centered label */}
       <div className="relative z-10 flex flex-col items-center gap-1.5 px-8 text-center">
         <div className="w-4 h-[1px] bg-card-foreground/20 mx-auto" />
         <p className="font-sans text-[10px] uppercase tracking-widest text-card-foreground/30 leading-relaxed">

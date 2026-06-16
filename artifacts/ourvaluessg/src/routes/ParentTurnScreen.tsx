@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { scenarios, genericChoices, CUSTOM_SCENARIO_ID } from "../data/scenarios";
+import { scenarioImages } from "../data/scenarioImages";
 import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
@@ -26,7 +27,8 @@ export function ParentTurnScreen() {
     : lang === "zh" ? (builtIn?.setupZh ?? "") : (builtIn?.setup ?? "");
   const scenarioQuestion = isCustom ? t.customInput.genericQuestion
     : lang === "zh" ? (builtIn?.questionZh ?? "") : (builtIn?.question ?? "");
-  const imagePlaceholder = !isCustom ? builtIn?.imagePlaceholder : null;
+  const imagePlaceholderLabel = !isCustom ? (builtIn?.imagePlaceholder ?? "") : "";
+  const imageSrc = !isCustom && state.scenarioId ? scenarioImages[state.scenarioId] : undefined;
 
   if (!isCustom && !builtIn) {
     return (
@@ -59,8 +61,13 @@ export function ParentTurnScreen() {
         <h2 className="font-serif text-2xl text-foreground leading-snug">{scenarioTitle}</h2>
 
         <div className="bg-card text-card-foreground rounded-[24px] soft-shadow overflow-hidden">
-          {imagePlaceholder && (
-            <ImagePlaceholder label={imagePlaceholder} height={140} className="rounded-none" />
+          {imagePlaceholderLabel && (
+            <ImagePlaceholder
+              label={imagePlaceholderLabel}
+              height={160}
+              src={imageSrc}
+              className="rounded-none"
+            />
           )}
           <div className="px-6 py-5">
             <p className="font-sans text-base leading-relaxed text-card-foreground">{scenarioSetup}</p>

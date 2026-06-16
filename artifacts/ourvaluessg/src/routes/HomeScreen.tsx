@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useSession } from "../context/SessionContext";
 import { useT } from "../context/LangContext";
-import { Wordmark } from "../components/Wordmark";
 import { Button } from "../components/Button";
 import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import { getSavedRules, formatRuleDate } from "../services/storage";
 import type { SavedRule } from "../services/storage";
+import heroFamily from "@assets/sg_familyAtHome_phone_1781607987380.png";
+import heroBrand from "@assets/ourvaluessg_cybersafe_1781607987378.png";
 
 export function HomeScreen() {
   const [, setLocation] = useLocation();
@@ -30,17 +31,23 @@ export function HomeScreen() {
 
   return (
     <div className="flex-1 flex flex-col pb-6">
-      <div className="flex-1 flex flex-col justify-center gap-10">
-        <div className="text-center space-y-5">
-          <Wordmark />
-          <p className="font-serif italic text-lg text-foreground/50 px-4 leading-relaxed">
-            {t.home.tagline}
-          </p>
+      <div className="flex-1 flex flex-col justify-center gap-8">
+        {/* Branded hero — replaces text wordmark */}
+        <div className="-mx-6 overflow-hidden">
+          <img
+            src={heroBrand}
+            alt="OurValuesSG — Are you cyber-safe? Test yourself."
+            className="w-full object-cover"
+            style={{ maxHeight: 160, objectPosition: "center" }}
+            draggable={false}
+          />
         </div>
 
+        {/* Family photo */}
         <ImagePlaceholder
           label="Family at home, looking at a phone together"
-          height={176}
+          height={200}
+          src={heroFamily}
           className="rounded-[20px] soft-shadow"
         />
 
