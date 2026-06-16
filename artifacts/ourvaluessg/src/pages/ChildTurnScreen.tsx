@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { scenarios } from "../data/scenarios";
+import { scenarios, genericChoices, CUSTOM_SCENARIO_ID } from "../data/scenarios";
 import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
@@ -12,9 +12,23 @@ export function ChildTurnScreen() {
   const { lang } = useLang();
   const [selected, setSelected] = useState<string | null>(null);
 
-  const scenario = scenarios.find((s) => s.id === state.scenarioId);
+  const isCustom = state.scenarioId === CUSTOM_SCENARIO_ID;
+  const builtIn = scenarios.find((s) => s.id === state.scenarioId);
+  const choices = isCustom ? genericChoices : (builtIn?.choices ?? genericChoices);
 
-  if (!scenario) {
+  const scenarioTitle = isCustom
+    ? t.customInput.yourSituation
+    : lang === "zh" ? (builtIn?.titleZh ?? "") : (builtIn?.title ?? "");
+
+  const scenarioSetup = isCustom
+    ? (state.customScenarioText ?? "")
+    : lang === "zh" ? (builtIn?.setupZh ?? "") : (builtIn?.setup ?? "");
+
+  const scenarioQuestion = isCustom
+    ? t.customInput.genericQuestion
+    : lang === "zh" ? (builtIn?.questionZh ?? "") : (builtIn?.question ?? "");
+
+  if (!isCustom && !builtIn) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4">
         <p className="font-sans text-foreground/60">{t.reveal.noData}</p>
@@ -30,10 +44,6 @@ export function ChildTurnScreen() {
     setChildChoice(selected);
     setLocation("/reveal");
   }
-
-  const scenarioTitle = lang === "zh" ? scenario.titleZh : scenario.title;
-  const scenarioSetup = lang === "zh" ? scenario.setupZh : scenario.setup;
-  const scenarioQuestion = lang === "zh" ? scenario.questionZh : scenario.question;
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
@@ -65,7 +75,7 @@ export function ChildTurnScreen() {
         </p>
 
         <div className="flex flex-col gap-3">
-          {scenario.choices.map((choice) => {
+          {choices.map((choice) => {
             const isSelected = selected === choice.id;
             const choiceText = lang === "zh" ? choice.textZh : choice.text;
             return (

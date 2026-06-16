@@ -20,8 +20,7 @@ interface Translations {
     cta: string; noData: string; startOver: string;
   };
   soloReveal: {
-    label: string; heading: string; yourAnswer: string; cta: string;
-    families: string;
+    label: string; heading: string; yourAnswer: string; cta: string; families: string;
   };
   talk: { label: string; subtext: string; next: string; agree: string; prompts: [string, string, string] };
   rule: {
@@ -32,6 +31,25 @@ interface Translations {
     label: string; heading: string; scenarioLabel: string; ruleLabel: string;
     rulePrefix: string; signed: string; save: string; saved: string;
     tryAnother: string; savedMsg: string;
+  };
+  customInput: {
+    divider: string;
+    pasteLabel: string;
+    pastePrompt: string;
+    uploadLabel: string;
+    uploadHint: string;
+    chooseFile: string;
+    noFileChosen: string;
+    submit: string;
+    checking: string;
+    checkingSub: string;
+    safeHeading: string;
+    safeSub: string;
+    unsafeHeading: string;
+    unsafeMessage: string;
+    continue: string;
+    yourSituation: string;
+    genericQuestion: string;
   };
 }
 
@@ -125,6 +143,25 @@ const en: Translations = {
     tryAnother: "Try another scenario",
     savedMsg: "Saved to your family rules.",
   },
+  customInput: {
+    divider: "Or bring your own",
+    pasteLabel: "Paste a suspicious message or link",
+    pastePrompt: "Paste the message or link here…",
+    uploadLabel: "Upload a screenshot",
+    uploadHint: "We'll extract the situation from the image.",
+    chooseFile: "Choose image",
+    noFileChosen: "No file chosen",
+    submit: "Check it",
+    checking: "Checking this is safe to discuss…",
+    checkingSub: "This only takes a moment.",
+    safeHeading: "Ready to discuss.",
+    safeSub: "The situation looks safe to use.",
+    unsafeHeading: "Let's approach this safely.",
+    unsafeMessage: "Let's not open this directly — here's a safe version to talk about instead.",
+    continue: "Continue",
+    yourSituation: "Your situation",
+    genericQuestion: "What would you do?",
+  },
 };
 
 const zh: Translations = {
@@ -216,6 +253,25 @@ const zh: Translations = {
     saved: "已保存",
     tryAnother: "尝试另一个情景",
     savedMsg: "已保存至您的家规。",
+  },
+  customInput: {
+    divider: "或带入你自己的情景",
+    pasteLabel: "粘贴可疑消息或链接",
+    pastePrompt: "在此处粘贴消息或链接……",
+    uploadLabel: "上传截图",
+    uploadHint: "我们将从图片中提取情景内容。",
+    chooseFile: "选择图片",
+    noFileChosen: "未选择文件",
+    submit: "安全检查",
+    checking: "正在检查是否适合讨论……",
+    checkingSub: "只需片刻。",
+    safeHeading: "可以开始讨论了。",
+    safeSub: "该情景可以安全使用。",
+    unsafeHeading: "让我们安全地谈论这个话题。",
+    unsafeMessage: "我们不直接处理这个内容——以下是一个可以安全讨论的版本。",
+    continue: "继续",
+    yourSituation: "您的情景",
+    genericQuestion: "您会怎么做？",
   },
 };
 

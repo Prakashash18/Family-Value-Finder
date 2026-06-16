@@ -20,6 +20,41 @@ export interface Scenario {
   choices: [AnswerChoice, AnswerChoice, AnswerChoice, AnswerChoice];
 }
 
+export const CUSTOM_SCENARIO_ID = "custom";
+
+// Generic choices used when the user pastes their own scenario.
+// These four options cover all four IMDA pathways and apply to any suspicious message.
+export const genericChoices: [AnswerChoice, AnswerChoice, AnswerChoice, AnswerChoice] = [
+  {
+    id: "g-c1",
+    text: "Don't tap, click, or respond — stop all interaction immediately.",
+    textZh: "不要点击或回复——立即停止所有互动。",
+    pathway: "Stop",
+    statPct: 40,
+  },
+  {
+    id: "g-c2",
+    text: "Look closely at the details — check for spelling mistakes, mismatched names, or odd links.",
+    textZh: "仔细检查细节——注意拼写错误、名称不匹配或奇怪的链接。",
+    pathway: "Think",
+    statPct: 28,
+  },
+  {
+    id: "g-c3",
+    text: "Search online to see if anyone else has reported this message or link as a scam.",
+    textZh: "上网搜索，看看是否有其他人将此消息或链接举报为诈骗。",
+    pathway: "Check",
+    statPct: 18,
+  },
+  {
+    id: "g-c4",
+    text: "Show it to a trusted adult before doing anything else.",
+    textZh: "在采取任何行动之前，先把它给可信任的大人看。",
+    pathway: "Talk",
+    statPct: 14,
+  },
+];
+
 export const scenarios: Scenario[] = [
   {
     id: "scenario-1",

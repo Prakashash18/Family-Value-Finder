@@ -1,5 +1,5 @@
 import { useLocation } from "wouter";
-import { scenarios } from "../data/scenarios";
+import { scenarios, genericChoices, CUSTOM_SCENARIO_ID } from "../data/scenarios";
 import { useSession } from "../context/SessionContext";
 import { useT, useLang } from "../context/LangContext";
 import { Button } from "../components/Button";
@@ -10,11 +10,14 @@ export function RevealScreen() {
   const t = useT();
   const { lang } = useLang();
 
-  const scenario = scenarios.find((s) => s.id === state.scenarioId);
-  const parentChoice = scenario?.choices.find((c) => c.id === state.parentChoiceId);
-  const childChoice = scenario?.choices.find((c) => c.id === state.childChoiceId);
+  const isCustom = state.scenarioId === CUSTOM_SCENARIO_ID;
+  const builtIn = scenarios.find((s) => s.id === state.scenarioId);
+  const choices = isCustom ? genericChoices : (builtIn?.choices ?? genericChoices);
 
-  if (!scenario || !parentChoice || !childChoice) {
+  const parentChoice = choices.find((c) => c.id === state.parentChoiceId);
+  const childChoice = choices.find((c) => c.id === state.childChoiceId);
+
+  if (!parentChoice || !childChoice) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-6 text-center">
         <p className="font-sans text-foreground/50">{t.reveal.noData}</p>

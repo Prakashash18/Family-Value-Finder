@@ -6,6 +6,7 @@ import { LangToggle } from "./components/LangToggle";
 
 import { HomeScreen } from "./pages/HomeScreen";
 import { ScenarioScreen } from "./pages/ScenarioScreen";
+import { CustomCheckScreen } from "./pages/CustomCheckScreen";
 import { ParentTurnScreen } from "./pages/ParentTurnScreen";
 import { PassPhoneScreen } from "./pages/PassPhoneScreen";
 import { ChildTurnScreen } from "./pages/ChildTurnScreen";
@@ -27,6 +28,7 @@ function Router() {
       <Switch>
         <Route path="/" component={HomeScreen} />
         <Route path="/scenario" component={ScenarioScreen} />
+        <Route path="/custom/check" component={CustomCheckScreen} />
         <Route path="/play/parent" component={ParentTurnScreen} />
         <Route path="/play/pass" component={PassPhoneScreen} />
         <Route path="/play/child" component={ChildTurnScreen} />

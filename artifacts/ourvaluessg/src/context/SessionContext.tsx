@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import type { InputType } from "../lib/safetyCheck";
 
 type Mode = "family" | "solo" | null;
 
@@ -8,6 +9,9 @@ interface SessionState {
   parentChoiceId: string | null;
   childChoiceId: string | null;
   ruleText: string | null;
+  pendingCustomInput: string | null;
+  pendingInputType: InputType | null;
+  customScenarioText: string | null;
 }
 
 interface SessionContextType {
@@ -17,6 +21,8 @@ interface SessionContextType {
   setParentChoice: (id: string) => void;
   setChildChoice: (id: string) => void;
   setRuleText: (text: string) => void;
+  setPendingCustomInput: (input: string, type: InputType) => void;
+  setCustomScenario: (extractedText: string) => void;
   resetRound: () => void;
   resetSession: () => void;
 }
@@ -29,6 +35,9 @@ const defaultState: SessionState = {
   parentChoiceId: null,
   childChoiceId: null,
   ruleText: null,
+  pendingCustomInput: null,
+  pendingInputType: null,
+  customScenarioText: null,
 };
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
@@ -51,7 +60,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, mode }));
 
   const setScenario = (scenarioId: string) =>
-    setState((prev) => ({ ...prev, scenarioId, parentChoiceId: null, childChoiceId: null, ruleText: null }));
+    setState((prev) => ({
+      ...prev, scenarioId,
+      parentChoiceId: null, childChoiceId: null, ruleText: null,
+      customScenarioText: null,
+    }));
 
   const setParentChoice = (parentChoiceId: string) =>
     setState((prev) => ({ ...prev, parentChoiceId }));
@@ -62,13 +75,32 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const setRuleText = (ruleText: string) =>
     setState((prev) => ({ ...prev, ruleText }));
 
+  const setPendingCustomInput = (input: string, type: InputType) =>
+    setState((prev) => ({ ...prev, pendingCustomInput: input, pendingInputType: type }));
+
+  const setCustomScenario = (extractedText: string) =>
+    setState((prev) => ({
+      ...prev,
+      scenarioId: "custom",
+      customScenarioText: extractedText,
+      parentChoiceId: null, childChoiceId: null, ruleText: null,
+    }));
+
   const resetRound = () =>
-    setState((prev) => ({ ...prev, scenarioId: null, parentChoiceId: null, childChoiceId: null, ruleText: null }));
+    setState((prev) => ({
+      ...prev,
+      scenarioId: null, parentChoiceId: null, childChoiceId: null,
+      ruleText: null, customScenarioText: null,
+      pendingCustomInput: null, pendingInputType: null,
+    }));
 
   const resetSession = () => setState(defaultState);
 
   return (
-    <SessionContext.Provider value={{ state, setMode, setScenario, setParentChoice, setChildChoice, setRuleText, resetRound, resetSession }}>
+    <SessionContext.Provider value={{
+      state, setMode, setScenario, setParentChoice, setChildChoice,
+      setRuleText, setPendingCustomInput, setCustomScenario, resetRound, resetSession,
+    }}>
       {children}
     </SessionContext.Provider>
   );
