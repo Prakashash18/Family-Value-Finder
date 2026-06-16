@@ -1,37 +1,114 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
-import { Card } from "../components/Card";
+import { scenarios } from "../data/scenarios";
+import { useSession } from "../context/SessionContext";
 import { Button } from "../components/Button";
+import { saveRule, formatRuleDate } from "../lib/savedRules";
 
 export function DoneScreen() {
   const [, setLocation] = useLocation();
+  const { state, resetRound } = useSession();
+  const [saved, setSaved] = useState(false);
+
+  const scenario = scenarios.find((s) => s.id === state.scenarioId);
+  const today = new Date().toISOString();
+
+  function handleSave() {
+    if (saved || !scenario || !state.ruleText) return;
+    saveRule({
+      id: crypto.randomUUID(),
+      scenarioTitle: scenario.title,
+      ruleText: state.ruleText,
+      date: today,
+    });
+    setSaved(true);
+  }
+
+  function handleTryAnother() {
+    resetRound();
+    setLocation("/scenario");
+  }
+
+  const ruleText = state.ruleText ?? "—";
+  const scenarioTitle = scenario?.title ?? "A scenario";
 
   return (
-    <div className="flex-1 flex flex-col py-8">
-      <h1 className="font-serif text-3xl mb-8">Your shared rule is set</h1>
+    <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 overflow-y-auto flex flex-col gap-6 pb-4">
+        <div>
+          <p className="font-sans text-xs uppercase tracking-widest text-foreground/40 mb-3">
+            Done
+          </p>
+          <h1 className="font-serif text-3xl text-foreground leading-tight">
+            Your shared rule.
+          </h1>
+        </div>
 
-      <Card className="mb-8">
-        <p className="font-sans text-lg leading-relaxed">
-          You've made a real agreement together. Come back anytime to add another.
-        </p>
-      </Card>
+        <div
+          data-testid="rule-certificate"
+          className="bg-card text-card-foreground rounded-[24px] soft-shadow border border-card-foreground/10 overflow-hidden"
+        >
+          <div className="h-[4px] w-full bg-primary" />
+          <div className="p-7 flex flex-col gap-6">
+            <div className="flex flex-col gap-1">
+              <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
+                Scenario
+              </span>
+              <span className="font-sans text-sm text-card-foreground">
+                {scenarioTitle}
+              </span>
+            </div>
 
-      <div className="mt-auto flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
+                Our rule
+              </span>
+              <p className="font-serif text-xl text-card-foreground leading-snug">
+                If this happens again, our family will {ruleText}
+              </p>
+            </div>
+
+            <div className="h-[1px] w-full bg-card-foreground/10" />
+
+            <div className="flex items-end justify-between">
+              <span className="font-sans text-xs text-muted-foreground">
+                Signed by our family
+              </span>
+              <span className="font-sans text-xs text-muted-foreground">
+                {formatRuleDate(today)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {saved && (
+          <p
+            data-testid="saved-confirmation"
+            className="font-sans text-sm text-primary text-center"
+          >
+            Saved to your family rules.
+          </p>
+        )}
+      </div>
+
+      <div className="pt-4 flex flex-col gap-3">
         <Button
           variant="primary"
           fullWidth
-          onClick={() => setLocation("/")}
-          data-testid="button-start-over"
+          disabled={saved}
+          onClick={handleSave}
+          data-testid="button-save"
         >
-          Start another round
+          {saved ? "Saved" : "Save rule"}
         </Button>
         <Button
           variant="secondary"
           fullWidth
-          onClick={() => setLocation("/rule")}
-          data-testid="button-back"
+          onClick={handleTryAnother}
+          data-testid="button-try-another"
           className="!border-foreground/20 !text-foreground"
         >
-          Back
+          Try another scenario
         </Button>
       </div>
     </div>

@@ -7,6 +7,7 @@ interface SessionState {
   scenarioId: string | null;
   parentChoiceId: string | null;
   childChoiceId: string | null;
+  ruleText: string | null;
 }
 
 interface SessionContextType {
@@ -15,6 +16,8 @@ interface SessionContextType {
   setScenario: (id: string) => void;
   setParentChoice: (id: string) => void;
   setChildChoice: (id: string) => void;
+  setRuleText: (text: string) => void;
+  resetRound: () => void;
   resetSession: () => void;
 }
 
@@ -25,6 +28,7 @@ const defaultState: SessionState = {
   scenarioId: null,
   parentChoiceId: null,
   childChoiceId: null,
+  ruleText: null,
 };
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
@@ -47,7 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, mode }));
 
   const setScenario = (scenarioId: string) =>
-    setState((prev) => ({ ...prev, scenarioId, parentChoiceId: null, childChoiceId: null }));
+    setState((prev) => ({ ...prev, scenarioId, parentChoiceId: null, childChoiceId: null, ruleText: null }));
 
   const setParentChoice = (parentChoiceId: string) =>
     setState((prev) => ({ ...prev, parentChoiceId }));
@@ -55,10 +59,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const setChildChoice = (childChoiceId: string) =>
     setState((prev) => ({ ...prev, childChoiceId }));
 
+  const setRuleText = (ruleText: string) =>
+    setState((prev) => ({ ...prev, ruleText }));
+
+  const resetRound = () =>
+    setState((prev) => ({ ...prev, scenarioId: null, parentChoiceId: null, childChoiceId: null, ruleText: null }));
+
   const resetSession = () => setState(defaultState);
 
   return (
-    <SessionContext.Provider value={{ state, setMode, setScenario, setParentChoice, setChildChoice, resetSession }}>
+    <SessionContext.Provider value={{ state, setMode, setScenario, setParentChoice, setChildChoice, setRuleText, resetRound, resetSession }}>
       {children}
     </SessionContext.Provider>
   );
