@@ -4,6 +4,7 @@ import { useSession } from "../context/SessionContext";
 import { useT } from "../context/LangContext";
 import { Wordmark } from "../components/Wordmark";
 import { Button } from "../components/Button";
+import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import { getSavedRules, formatRuleDate } from "../lib/savedRules";
 import type { SavedRule } from "../lib/savedRules";
 
@@ -28,22 +29,26 @@ export function HomeScreen() {
   };
 
   return (
-    <div className="flex-1 flex flex-col pb-8">
-      <div className="flex-1 flex flex-col justify-center gap-16">
-        <div className="text-center space-y-6">
+    <div className="flex-1 flex flex-col pb-6">
+      <div className="flex-1 flex flex-col justify-center gap-10">
+        {/* Wordmark + tagline */}
+        <div className="text-center space-y-5">
           <Wordmark />
-          <p className="font-serif italic text-xl text-muted-foreground px-4">
+          <p className="font-serif italic text-lg text-foreground/50 px-4 leading-relaxed">
             {t.home.tagline}
           </p>
         </div>
 
-        <div className="space-y-4 px-2">
-          <Button
-            variant="primary"
-            fullWidth
-            onClick={handleStartFamily}
-            data-testid="button-start-family"
-          >
+        {/* Hero image placeholder */}
+        <ImagePlaceholder
+          label="Family at home, looking at a phone together"
+          height={176}
+          className="rounded-[20px] soft-shadow"
+        />
+
+        {/* CTAs */}
+        <div className="space-y-3 px-1">
+          <Button variant="primary" fullWidth onClick={handleStartFamily} data-testid="button-start-family">
             {t.home.startFamily}
           </Button>
           <Button
@@ -58,9 +63,10 @@ export function HomeScreen() {
         </div>
       </div>
 
+      {/* Saved rules */}
       {rules.length > 0 && (
-        <div className="mt-12 flex flex-col gap-4">
-          <p className="font-sans text-xs uppercase tracking-widest text-foreground/40">
+        <div className="mt-10 flex flex-col gap-4">
+          <p className="font-sans text-[10px] uppercase tracking-widest text-foreground/30">
             {t.home.familyRules}
           </p>
           <div className="flex flex-col gap-3">
@@ -68,12 +74,12 @@ export function HomeScreen() {
               <div
                 key={rule.id}
                 data-testid="saved-rule-item"
-                className="bg-card text-card-foreground rounded-[18px] soft-shadow px-5 py-4 flex flex-col gap-1"
+                className="bg-card text-card-foreground rounded-[20px] soft-shadow px-5 py-4 flex flex-col gap-1"
               >
-                <span className="font-sans text-xs text-muted-foreground">
+                <span className="font-sans text-[10px] uppercase tracking-widest text-muted-foreground">
                   {rule.scenarioTitle} · {formatRuleDate(rule.date)}
                 </span>
-                <p className="font-serif text-base text-card-foreground leading-snug">
+                <p className="font-serif text-base text-card-foreground leading-snug mt-0.5">
                   {t.home.ourFamilyWill} {rule.ruleText}
                 </p>
               </div>
