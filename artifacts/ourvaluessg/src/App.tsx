@@ -1,25 +1,24 @@
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { SettingsProvider } from "./context/SettingsContext";
 import { SessionProvider } from "./context/SessionContext";
-import { LangProvider } from "./context/LangContext";
-import { FacilitatorProvider } from "./context/FacilitatorContext";
 import { LangToggle } from "./components/LangToggle";
 import { SettingsMenu } from "./components/SettingsMenu";
 import { FacilitatorOverlay } from "./components/FacilitatorOverlay";
 
-import { HomeScreen } from "./pages/HomeScreen";
-import { ScenarioScreen } from "./pages/ScenarioScreen";
-import { CustomCheckScreen } from "./pages/CustomCheckScreen";
-import { ParentTurnScreen } from "./pages/ParentTurnScreen";
-import { PassPhoneScreen } from "./pages/PassPhoneScreen";
-import { ChildTurnScreen } from "./pages/ChildTurnScreen";
-import { RevealScreen } from "./pages/RevealScreen";
-import { SoloRevealScreen } from "./pages/SoloRevealScreen";
-import { TalkScreen } from "./pages/TalkScreen";
-import { RuleScreen } from "./pages/RuleScreen";
-import { DoneScreen } from "./pages/DoneScreen";
-import { InsightsScreen } from "./pages/InsightsScreen";
-import NotFound from "@/pages/not-found";
+import { HomeScreen } from "./routes/HomeScreen";
+import { ScenarioScreen } from "./routes/ScenarioScreen";
+import { CustomCheckScreen } from "./routes/CustomCheckScreen";
+import { ParentTurnScreen } from "./routes/ParentTurnScreen";
+import { PassPhoneScreen } from "./routes/PassPhoneScreen";
+import { ChildTurnScreen } from "./routes/ChildTurnScreen";
+import { RevealScreen } from "./routes/RevealScreen";
+import { SoloRevealScreen } from "./routes/SoloRevealScreen";
+import { TalkScreen } from "./routes/TalkScreen";
+import { RuleScreen } from "./routes/RuleScreen";
+import { DoneScreen } from "./routes/DoneScreen";
+import { InsightsScreen } from "./routes/InsightsScreen";
+import NotFound from "./routes/not-found";
 
 const queryClient = new QueryClient();
 
@@ -60,15 +59,13 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <LangProvider>
-        <FacilitatorProvider>
-          <SessionProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-          </SessionProvider>
-        </FacilitatorProvider>
-      </LangProvider>
+      <SettingsProvider>
+        <SessionProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+        </SessionProvider>
+      </SettingsProvider>
     </QueryClientProvider>
   );
 }

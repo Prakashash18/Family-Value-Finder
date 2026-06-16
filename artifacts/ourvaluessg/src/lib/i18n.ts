@@ -1,4 +1,4 @@
-import type { Lang } from "../context/LangContext";
+import type { Lang } from "../types";
 
 interface Translations {
   nav: { back: string; previous: string };

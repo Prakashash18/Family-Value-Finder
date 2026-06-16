@@ -1,0 +1,92 @@
+Create a file called ARCHITECTURE.md at the project root with the content below, 
+and from now on FOLLOW it as the rule for how this codebase is structured. When you 
+add features, put files where this document says, and update this document if the 
+structure changes.
+
+# OurValuesSG — Architecture
+
+## What this app is
+A mobile-first web app that helps a parent and child discover where they'd react 
+differently to an online risk BEFORE harm happens, talk it through, and agree one 
+shared family rule. It is a conversation tool, not a quiz or a filter. Core 
+principle in code and copy: surface DIFFERENCE, never grade right/wrong.
+
+## Stack
+- React + Vite + TypeScript
+- Tailwind CSS for styling (design tokens in tailwind.config + src/styles/theme.css)
+- react-router-dom for navigation
+- State: React Context + localStorage. NO backend yet. All "AI" and "API" calls go 
+  through a service layer (see below) so they can be swapped for real endpoints 
+  later without touching screens.
+
+## Folder structure
+src/
+  main.tsx              app entry
+  App.tsx               router + providers
+  routes/               ONE folder per screen, each owns its UI
+    Home/
+    Scenario/           scenario picker + answer flow
+    Reveal/             the mismatch reveal (core moment)
+    Talk/               guided conversation lenses
+    Rule/               agree-one-rule + signing
+    Done/               saved rule certificate
+    Insights/           anonymized aggregate view for institutions
+  components/           reusable presentational pieces (Card, PillButton,
+                        StepDots, PersonChip, ImagePlaceholder, LangToggle)
+  context/
+    SessionContext.tsx  current run: scenario, parent answer, child answer, mode
+    SettingsContext.tsx language (en/zh), facilitator mode
+  data/
+    scenarios.ts        all scenario content (EN + ZH), typed
+    pathways.ts         IMDA action pathways: Stop / Think / Check / Talk
+  services/             <-- the swap layer. Screens NEVER call APIs directly.
+    safety.ts           safetyCheck(input) — MOCKED now, real moderation+OCR later
+    matcher.ts          matchToScenario(text) — MOCKED now, SEA-LION/LLM later
+    storage.ts          read/write localStorage (saved rules, history, settings)
+    insights.ts         derive anonymized aggregates from storage
+  types/
+    index.ts            shared TypeScript types (Scenario, Answer, Pathway, Rule,
+                        SessionState, Mode)
+  styles/
+    theme.css           CSS variables for the design tokens
+
+## Design tokens (single source of truth)
+Define once and reuse everywhere — never hardcode hex in components:
+- --bg #211F1A   (dark warm charcoal app background)
+- --card #F1ECE0 (cream surface)
+- --ink #2E2A22  (primary text)
+- --muted #6B6457
+- --accent #A8843A (honey — emphasis, active state, key numbers ONLY)
+- fonts: 'Playfair Display' (serif headings/statements), 'Public Sans' (sans UI/body)
+- radius 24px on cards, 48px min tap target, pill buttons
+
+## The golden rule: services are mocked, not missing
+Every external capability is a typed function in src/services with a real signature 
+and a // TODO marker for the real implementation:
+- safety.ts → safetyCheck(input): Promise<{ safe: boolean; extractedText: string }>
+  Real version: content moderation + OCR for screenshots.
+- matcher.ts → matchToScenario(text): Promise<Scenario>
+  Real version: SEA-LION / LLM classification into the closest scenario.
+Screens import from services only. This keeps UI stable when real APIs land.
+
+## Data flow for one session
+1. User picks a scenario (or pastes/uploads → safety.ts → matcher.ts).
+2. Parent answers, then child answers — both stored in SessionContext, hidden from 
+   each other.
+3. Reveal compares the two answers (match vs differ).
+4. Talk → Rule: child types one shared rule.
+5. storage.ts saves the Rule; insights.ts later derives anonymized aggregates.
+
+## Privacy rules (enforce in code)
+- Never persist raw pasted messages or uploaded images beyond the live session.
+- Insights store ONLY anonymized signals: misalignment rate, most-common-gap 
+  scenario id, rules-agreed count. Never answers, never message text.
+
+## Conventions
+- TypeScript strict. Every scenario/answer/rule is typed in src/types.
+- All user-visible copy supports EN and ZH via the data layer + SettingsContext.
+- No emojis, no gradients. Calm, editorial tone in both UI and microcopy.
+- Components are presentational; logic lives in context/ and services/.
+
+After creating this file, confirm the current code matches this structure and move 
+any misplaced files to where this document says they belong.

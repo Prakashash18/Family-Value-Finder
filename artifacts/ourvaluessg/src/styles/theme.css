@@ -1,0 +1,57 @@
+/*
+ * OurValuesSG — Design tokens
+ * Single source of truth. Screens use Tailwind utilities that reference these;
+ * they never hardcode hex values.
+ *
+ * Named palette references (for documentation — values live in the HSL vars below):
+ *   --bg     #211F1A   dark warm charcoal app background
+ *   --card   #F1ECE0   cream surface
+ *   --ink    #2E2A22   primary text on cream card
+ *   --muted  #6B6457   secondary / muted text
+ *   --accent #A8843A   honey — active state, key numbers, one word per heading ONLY
+ */
+
+:root {
+  /* Background & foreground */
+  --background: 42 13% 11%;
+  --foreground: 40 36% 91%;
+
+  /* Card (cream) */
+  --card: 40 36% 91%;
+  --card-foreground: 37 15% 15%;
+  --card-border: 42 13% 20%;
+
+  /* Honey accent */
+  --primary: 36 50% 44%;
+  --primary-foreground: 40 36% 91%;
+
+  /* Dark secondary */
+  --secondary: 37 15% 15%;
+  --secondary-foreground: 40 36% 91%;
+
+  /* Muted */
+  --muted: 42 13% 16%;
+  --muted-foreground: 33 9% 38%;
+
+  /* Accent (alias of primary) */
+  --accent: 36 50% 44%;
+  --accent-foreground: 40 36% 91%;
+
+  /* Utility */
+  --border: 42 13% 20%;
+  --input: 42 13% 20%;
+  --ring: 36 50% 44%;
+  --popover: 42 13% 11%;
+  --popover-foreground: 40 36% 91%;
+  --popover-border: 42 13% 20%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Typography */
+  --app-font-sans: 'Public Sans', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
+  --app-font-mono: Menlo, monospace;
+
+  /* Radius */
+  --radius: 24px;
+}

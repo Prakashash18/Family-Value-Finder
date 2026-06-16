@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
+@import "./styles/theme.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -47,35 +48,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
-
-:root {
-  --background: 42 13% 11%;
-  --foreground: 40 36% 91%;
-  --card: 40 36% 91%;
-  --card-foreground: 37 15% 15%;
-  --card-border: 42 13% 20%;
-  --primary: 36 50% 44%;
-  --primary-foreground: 40 36% 91%;
-  --secondary: 37 15% 15%;
-  --secondary-foreground: 40 36% 91%;
-  --muted: 42 13% 16%;
-  --muted-foreground: 33 9% 38%;
-  --border: 42 13% 20%;
-  --popover: 42 13% 11%;
-  --popover-foreground: 40 36% 91%;
-  --popover-border: 42 13% 20%;
-  --accent: 36 50% 44%;
-  --accent-foreground: 40 36% 91%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-  --input: 42 13% 20%;
-  --ring: 36 50% 44%;
-
-  --app-font-sans: 'Public Sans', sans-serif;
-  --app-font-serif: 'Playfair Display', serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: 24px;
 }
 
 @layer base {
