@@ -4,6 +4,9 @@ import { SessionProvider } from "./context/SessionContext";
 
 import { HomeScreen } from "./pages/HomeScreen";
 import { ScenarioScreen } from "./pages/ScenarioScreen";
+import { ParentTurnScreen } from "./pages/ParentTurnScreen";
+import { PassPhoneScreen } from "./pages/PassPhoneScreen";
+import { ChildTurnScreen } from "./pages/ChildTurnScreen";
 import { RevealScreen } from "./pages/RevealScreen";
 import { TalkScreen } from "./pages/TalkScreen";
 import { RuleScreen } from "./pages/RuleScreen";
@@ -18,6 +21,9 @@ function Router() {
       <Switch>
         <Route path="/" component={HomeScreen} />
         <Route path="/scenario" component={ScenarioScreen} />
+        <Route path="/play/parent" component={ParentTurnScreen} />
+        <Route path="/play/pass" component={PassPhoneScreen} />
+        <Route path="/play/child" component={ChildTurnScreen} />
         <Route path="/reveal" component={RevealScreen} />
         <Route path="/talk" component={TalkScreen} />
         <Route path="/rule" component={RuleScreen} />

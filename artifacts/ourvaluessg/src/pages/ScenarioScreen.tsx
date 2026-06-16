@@ -1,38 +1,54 @@
 import { useLocation } from "wouter";
-import { Card } from "../components/Card";
-import { Button } from "../components/Button";
+import { scenarios } from "../data/scenarios";
+import { useSession } from "../context/SessionContext";
 
 export function ScenarioScreen() {
   const [, setLocation] = useLocation();
+  const { setScenario } = useSession();
+
+  function pick(id: string) {
+    setScenario(id);
+    setLocation("/play/parent");
+  }
 
   return (
-    <div className="flex-1 flex flex-col py-8">
-      <h1 className="font-serif text-3xl mb-8">A scenario will appear here</h1>
+    <div className="flex-1 flex flex-col py-2">
+      <p className="font-sans text-xs uppercase tracking-widest text-foreground/40 mb-2">
+        Choose a scenario
+      </p>
+      <h1 className="font-serif text-3xl text-foreground mb-8 leading-tight">
+        Pick one to explore together.
+      </h1>
 
-      <Card className="mb-8">
-        <p className="font-sans text-lg leading-relaxed">
-          Each round, you and your child will both react to the same online situation. Your answers are collected privately before the reveal.
-        </p>
-      </Card>
+      <div className="flex flex-col gap-4 flex-1">
+        {scenarios.map((scenario, i) => (
+          <button
+            key={scenario.id}
+            data-testid={`scenario-card-${scenario.id}`}
+            onClick={() => pick(scenario.id)}
+            className="w-full text-left bg-card text-card-foreground rounded-[24px] soft-shadow p-6 flex flex-col gap-2 active:scale-[0.98] transition-transform"
+          >
+            <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
+              Scenario {i + 1}
+            </span>
+            <span className="font-serif text-xl text-card-foreground leading-snug">
+              {scenario.title}
+            </span>
+            <span className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-2">
+              {scenario.setup}
+            </span>
+          </button>
+        ))}
+      </div>
 
-      <div className="mt-auto flex flex-col gap-4">
-        <Button
-          variant="primary"
-          fullWidth
-          onClick={() => setLocation("/reveal")}
-          data-testid="button-continue"
-        >
-          Continue
-        </Button>
-        <Button
-          variant="secondary"
-          fullWidth
-          onClick={() => setLocation("/")}
+      <div className="mt-8">
+        <button
           data-testid="button-back"
-          className="!border-foreground/20 !text-foreground"
+          onClick={() => setLocation("/")}
+          className="font-sans text-sm text-foreground/40 hover:text-foreground/60 transition-colors"
         >
-          Back
-        </Button>
+          &larr; Back
+        </button>
       </div>
     </div>
   );
