@@ -32,7 +32,19 @@ interface Translations {
   soloReveal: {
     label: string; heading: string; yourAnswer: string; cta: string; families: string;
   };
-  talk: { label: string; subtext: string; next: string; agree: string; prompts: [string, string, string] };
+  talk: {
+    label: string;
+    next: string;
+    agree: string;
+    cardForParent: string;
+    cardForChild: string;
+    cardNeutral: string;
+    audienceParent: string;
+    audienceChild: string;
+    audienceBoth: string;
+    grownUpNote: string;
+    grownUpBody: string;
+  };
   rule: {
     label: string; heading: string; prompt: string;
     inputLabel: string; placeholder: string; hint: string; cta: string;
@@ -128,15 +140,17 @@ const en: Translations = {
     families: "of families",
   },
   talk: {
-    label: "Guided lenses",
-    subtext: "Read it aloud. Take turns. No wrong answers.",
+    label: "Neutral translator",
     next: "Next",
     agree: "Agree our rule",
-    prompts: [
-      "What was each of you worried about?",
-      "What would actually happen next in real life?",
-      "What's one thing you both agree you'd do?",
-    ],
+    cardForParent: "What your child might be feeling",
+    cardForChild: "What your parent is worried about",
+    cardNeutral: "A fair way to see both",
+    audienceParent: "For the parent",
+    audienceChild: "For the child",
+    audienceBoth: "For both of you",
+    grownUpNote: "This part is for the grown-up",
+    grownUpBody: "Your child's instinct showed more openness than avoidance. Before making a rule that teaches only caution, consider how to honour that impulse — and keep it safe.",
   },
   rule: {
     label: "Your family rule",
@@ -245,15 +259,17 @@ const zh: Translations = {
     families: "的家庭",
   },
   talk: {
-    label: "引导视角",
-    subtext: "大声朗读。轮流回答。没有错误答案。",
+    label: "中立翻译",
     next: "下一步",
     agree: "确定家规",
-    prompts: [
-      "你们各自担心的是什么？",
-      "在现实生活中，接下来会发生什么？",
-      "你们都同意会做的一件事是什么？",
-    ],
+    cardForParent: "孩子可能的感受",
+    cardForChild: "家长担心的是什么",
+    cardNeutral: "兼顾双方的视角",
+    audienceParent: "给家长看",
+    audienceChild: "给孩子看",
+    audienceBoth: "给双方看",
+    grownUpNote: "这部分是给大人看的",
+    grownUpBody: "孩子的本能表现出了更多的开放性，而不只是回避。在制定一条只教导谨慎的家规之前，请考虑如何认可这种本能——同时保持安全。",
   },
   rule: {
     label: "我们的家规",
