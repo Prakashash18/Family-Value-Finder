@@ -7,6 +7,7 @@ import { SettingsMenu } from "./components/SettingsMenu";
 import { FacilitatorOverlay } from "./components/FacilitatorOverlay";
 
 import { HomeScreen } from "./routes/HomeScreen";
+import { WorkshopScreen } from "./routes/WorkshopScreen";
 import { ScenarioScreen } from "./routes/ScenarioScreen";
 import { CustomCheckScreen } from "./routes/CustomCheckScreen";
 import { ParentTurnScreen } from "./routes/ParentTurnScreen";
@@ -36,6 +37,7 @@ function Router() {
       <div key={location} className="page-transition flex-1 flex flex-col min-h-0">
         <Switch>
           <Route path="/" component={HomeScreen} />
+          <Route path="/workshop" component={WorkshopScreen} />
           <Route path="/scenario" component={ScenarioScreen} />
           <Route path="/custom/check" component={CustomCheckScreen} />
           <Route path="/play/parent" component={ParentTurnScreen} />

@@ -6,8 +6,16 @@ interface Translations {
     tagline: string;
     startFamily: string;
     trySolo: string;
+    runWorkshop: string;
     familyRules: string;
     ourFamilyWill: string;
+  };
+  workshop: {
+    label: string;
+    safetyPause: string;
+    resumeSession: string;
+    endWorkshop: string;
+    stage: (n: number, total: number) => string;
   };
   scenario: {
     label: string;
@@ -81,8 +89,16 @@ const en: Translations = {
     tagline: '"See where your family would actually disagree — before it counts."',
     startFamily: "Start as a family",
     trySolo: "Try it solo",
+    runWorkshop: "Run a workshop",
     familyRules: "Our family rules",
     ourFamilyWill: "Our family will",
+  },
+  workshop: {
+    label: "Workshop",
+    safetyPause: "Safety pause",
+    resumeSession: "Resume session",
+    endWorkshop: "End workshop",
+    stage: (n, total) => `Stage ${n} of ${total}`,
   },
   scenario: {
     label: "Scenario",
@@ -200,8 +216,16 @@ const zh: Translations = {
     tagline: "「在现实发生之前，先了解家人在网络风险中的真实反应。」",
     startFamily: "以家庭方式开始",
     trySolo: "单独体验",
+    runWorkshop: "开展工作坊",
     familyRules: "我们的家规",
     ourFamilyWill: "我们家会",
+  },
+  workshop: {
+    label: "工作坊",
+    safetyPause: "安全暂停",
+    resumeSession: "继续活动",
+    endWorkshop: "结束工作坊",
+    stage: (n, total) => `第 ${n} 阶段 / 共 ${total} 阶段`,
   },
   scenario: {
     label: "情景",

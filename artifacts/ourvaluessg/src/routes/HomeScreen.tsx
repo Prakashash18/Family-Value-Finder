@@ -64,6 +64,15 @@ export function HomeScreen() {
           >
             {t.home.trySolo}
           </Button>
+          <div className="pt-1 flex justify-center">
+            <button
+              onClick={() => setLocation("/workshop")}
+              data-testid="button-run-workshop"
+              className="font-sans text-xs text-foreground/30 hover:text-foreground/50 transition-colors py-2 px-5 rounded-full border border-foreground/10 hover:border-foreground/20"
+            >
+              {t.home.runWorkshop}
+            </button>
+          </div>
         </div>
       </div>
 

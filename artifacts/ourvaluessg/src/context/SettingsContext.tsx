@@ -1,6 +1,5 @@
-// Single settings context covering language preference and facilitator mode.
-// Replaces the separate LangContext + FacilitatorContext that existed before.
-// LangContext.tsx and FacilitatorContext.tsx are now thin re-export shims.
+// Single settings context covering language preference, facilitator mode,
+// and workshop mode. LangContext.tsx and FacilitatorContext.tsx are thin shims.
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { translations } from "../lib/i18n";
@@ -19,6 +18,12 @@ interface SettingsContextType {
   toggleFacilitator: () => void;
   startPause: () => void;
   endPause: () => void;
+  // Workshop mode (superset of facilitator)
+  isWorkshop: boolean;
+  workshopStage: number;
+  enterWorkshop: () => void;
+  exitWorkshop: () => void;
+  setWorkshopStage: (stage: number) => void;
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
@@ -42,6 +47,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   });
 
   const [isPaused, setIsPaused] = useState(false);
+  const [isWorkshop, setIsWorkshop] = useState(false);
+  const [workshopStage, setWorkshopStageState] = useState(0);
 
   function setLang(l: Lang) {
     setLangState(l);
@@ -54,23 +61,45 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(FACILITATOR_KEY, String(isFacilitator));
     } catch {}
-    if (!isFacilitator) setIsPaused(false);
+    if (!isFacilitator) {
+      setIsPaused(false);
+      setIsWorkshop(false);
+      setWorkshopStageState(0);
+    }
   }, [isFacilitator]);
 
   const toggleFacilitator = () => setIsFacilitator((v) => !v);
   const startPause = () => setIsPaused(true);
   const endPause = () => setIsPaused(false);
 
+  const enterWorkshop = () => {
+    setIsFacilitator(true);
+    setIsWorkshop(true);
+    setWorkshopStageState(0);
+  };
+
+  const exitWorkshop = () => {
+    setIsWorkshop(false);
+    setWorkshopStageState(0);
+    setIsFacilitator(false);
+  };
+
+  const setWorkshopStage = (stage: number) => setWorkshopStageState(stage);
+
   return (
     <SettingsContext.Provider
-      value={{ lang, setLang, isFacilitator, isPaused, toggleFacilitator, startPause, endPause }}
+      value={{
+        lang, setLang,
+        isFacilitator, isPaused, toggleFacilitator, startPause, endPause,
+        isWorkshop, workshopStage, enterWorkshop, exitWorkshop, setWorkshopStage,
+      }}
     >
       {children}
     </SettingsContext.Provider>
   );
 }
 
-function useSettings(): SettingsContextType {
+export function useSettings(): SettingsContextType {
   const ctx = useContext(SettingsContext);
   if (!ctx) throw new Error("useSettings must be used within SettingsProvider");
   return ctx;
