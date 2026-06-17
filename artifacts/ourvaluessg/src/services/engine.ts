@@ -24,12 +24,12 @@ function isoWeekNumber(date: Date): number {
 
 /**
  * Returns the scenario featured this week.
- * Rotates through the scenario library by ISO week number so every family
- * sees the same scenario in a given week.
+ * Uses (week - 1) so ISO week 1 maps to index 0 (the flagship cyberbullying
+ * scenario), rotating through the full library each subsequent week.
  */
 export function getTodaysScenario(): Scenario {
   const week = isoWeekNumber(new Date());
-  return scenarios[week % scenarios.length];
+  return scenarios[(week - 1) % scenarios.length];
 }
 
 /**
