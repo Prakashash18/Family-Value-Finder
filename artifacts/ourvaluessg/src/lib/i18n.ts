@@ -9,7 +9,17 @@ interface Translations {
     familyRules: string;
     ourFamilyWill: string;
   };
-  scenario: { heading: string; label: string; scenarioN: (n: number) => string };
+  scenario: {
+    label: string;
+    scenarioN: (n: number) => string;
+    engineLabel: string;
+    refreshedLabel: string;
+    engineSub: string;
+    engineCta: string;
+    otherHeading: string;
+    addOwn: string;
+    addOwnCta: string;
+  };
   parent: { chip: string; yourTurn: string; privacy: string; lockIn: string };
   solo: { chip: string; yourTurn: string; privacy: string; lockIn: string };
   pass: { heading: string; subtext: string; cta: string };
@@ -63,9 +73,15 @@ const en: Translations = {
     ourFamilyWill: "Our family will",
   },
   scenario: {
-    heading: "Pick one to explore together.",
-    label: "Choose a scenario",
+    label: "Scenario",
     scenarioN: (n) => `Scenario ${n}`,
+    engineLabel: "This week's scenario",
+    refreshedLabel: "Refreshed weekly",
+    engineSub: "Picked from situations Singapore families actually face.",
+    engineCta: "Start this scenario",
+    otherHeading: "Or try a different one",
+    addOwn: "Have a real situation to discuss?",
+    addOwnCta: "Add it",
   },
   parent: {
     chip: "Parent",
@@ -174,9 +190,15 @@ const zh: Translations = {
     ourFamilyWill: "我们家会",
   },
   scenario: {
-    heading: "选一个情景，一起探讨。",
-    label: "选择情景",
+    label: "情景",
     scenarioN: (n) => `情景 ${n}`,
+    engineLabel: "本周情景",
+    refreshedLabel: "每周更新",
+    engineSub: "来自新加坡家庭真实面临的情况。",
+    engineCta: "开始这个情景",
+    otherHeading: "或选择其他情景",
+    addOwn: "有自己想讨论的情况？",
+    addOwnCta: "添加",
   },
   parent: {
     chip: "家长",
